@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-normas-red: #d62335;
+  --color-normas-red-dark: #b01c2b;
+  --color-normas-cream: #faf6f0;
+  --color-normas-body: #e8dfd0;
+  --color-normas-charcoal: #1a1a1a;
+  --color-normas-gold: #d4a853;
+  --color-normas-brown: #5c4033;
+  --color-normas-tan: #e8d5b7;
+  --color-normas-check: #d9cbb5;
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-source-sans);
+  --font-accent: var(--font-caveat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-normas-body);
+  }
+
+  body {
+    @apply text-normas-charcoal font-sans antialiased;
+    background-color: var(--color-normas-body);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-normas-tan) 18%, var(--color-normas-body)) 0%,
+      var(--color-normas-body) 45%,
+      color-mix(in srgb, var(--color-normas-check) 35%, var(--color-normas-body)) 100%
+    );
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-normas-red/20 text-normas-charcoal;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .field-input {
+    @apply h-12 w-full border border-normas-tan bg-white px-4 text-normas-charcoal outline-none transition-colors focus:border-normas-red focus:ring-2 focus:ring-normas-red/20;
+  }
+
+  .heritage-border {
+    @apply border border-normas-tan bg-white shadow-sm;
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28;
+  }
+
+  .container-normas {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-normas-red px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition-all hover:bg-normas-red-dark;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-normas-charcoal bg-transparent px-6 py-3 text-sm font-bold uppercase tracking-widest text-normas-charcoal transition-all hover:bg-normas-charcoal hover:text-white;
+  }
+
+  .btn-cream {
+    @apply inline-flex items-center justify-center gap-2 border border-normas-tan bg-normas-cream px-6 py-3 text-sm font-bold uppercase tracking-widest text-normas-charcoal transition-all hover:bg-white;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.25em] text-normas-red;
+  }
+
+  .display-heading {
+    @apply font-display text-4xl leading-tight md:text-5xl lg:text-6xl;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+
+  .font-accent {
+    font-family: var(--font-accent), cursive;
+  }
+
+  .checkered-bg {
+    background-color: var(--color-normas-body);
+    background-image:
+      linear-gradient(45deg, var(--color-normas-check) 25%, var(--color-normas-body) 25%),
+      linear-gradient(-45deg, var(--color-normas-check) 25%, var(--color-normas-body) 25%),
+      linear-gradient(45deg, var(--color-normas-body) 75%, var(--color-normas-check) 75%),
+      linear-gradient(-45deg, var(--color-normas-body) 75%, var(--color-normas-check) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+
+  .heritage-strip-bg {
+    background-color: var(--color-normas-tan);
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-normas-gold) 12%, var(--color-normas-tan)) 0%,
+      var(--color-normas-tan) 50%,
+      color-mix(in srgb, var(--color-normas-gold) 12%, var(--color-normas-tan)) 100%
+    );
+  }
+
+  .section-bg-tan {
+    background-color: var(--color-normas-tan);
+  }
+
+  .section-bg-white {
+    @apply bg-white;
+  }
+
+  .section-bg-warm {
+    background-color: color-mix(in srgb, var(--color-normas-tan) 40%, var(--color-normas-body));
+  }
+
+  .section-bg-red {
+    @apply bg-normas-red text-white;
+  }
+
+  .section-divider {
+    @apply border-y-4 border-normas-red;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(26, 26, 26, 0.45) 0%,
+      rgba(26, 26, 26, 0.65) 50%,
+      rgba(26, 26, 26, 0.88) 100%
+    );
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      180deg,
+      rgba(26, 26, 26, 0.55) 0%,
+      rgba(26, 26, 26, 0.78) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

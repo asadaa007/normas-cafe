@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Norma's Cafe — Premium Website Rebuild
 
-## Getting Started
+Modern restaurant brand website for **Norma's Cafe**, a Dallas institution serving Texas comfort food since 1956.
 
-First, run the development server:
+Built from the comprehensive site audit and redesign strategy — Next.js App Router, TypeScript, Tailwind CSS v4, and Framer Motion.
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js 16** (App Router, static generation)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Framer Motion** (scroll animations, reduced-motion support)
+- **Radix UI** primitives (buttons via CVA)
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Purpose |
+|-------|---------|
+| `/` | Homepage — hero, signatures, story, locations, catering, community, merch, reviews, newsletter |
+| `/about` | Heritage & values |
+| `/menu` | Breakfast + lunch/dinner tabs |
+| `/locations` | All 7 locations + map |
+| `/locations/[slug]` | Individual location pages (SSG) |
+| `/catering` | HoneyCart link + inquiry form |
+| `/gift-cards` | Per-location SpotOn eGift links |
+| `/shop` | Merchandise hub |
+| `/community` | Tip-A-Cop, Community Partner Award |
+| `/events` | CFS Day, anniversary, charity events |
+| `/press` | Awards & media |
+| `/gallery` | Photo grid |
+| `/careers` | Job application form |
+| `/contact` | Contact form |
+| `/rewards` | Norma's Table Club (newsletter) |
+| `/faq` | FAQ with JSON-LD schema |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## External Integrations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Order Online:** SpotOn OLO (`order.online`)
+- **Catering:** HoneyCart
+- **Gift Cards:** SpotOn eGift (per location)
+- **Merchandise:** moq1.com
+- **Reviews:** Spillover reviews portal
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/              # Next.js routes
+├── components/
+│   ├── layout/       # Header, footer, mobile order bar
+│   ├── sections/     # Homepage sections
+│   ├── pages/        # Page-specific client components
+│   ├── motion/       # Animation wrappers
+│   ├── seo/          # JSON-LD schema
+│   └── ui/           # Button, section heading, page hero
+└── lib/
+    ├── data/         # Menu, locations, site config, content
+    └── utils.ts
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Next Steps
+
+- [ ] Connect forms to backend (Resend, HubSpot, or Spillover API)
+- [ ] Replace Unsplash placeholders with brand photography
+- [ ] Add Sanity/Payload CMS for menu & events
+- [ ] Integrate SpotOn ordering widget (embedded vs. redirect)
+- [ ] Add GSAP ScrollTrigger for stat counters
+- [ ] React Three Fiber Mile-High Pie showcase
+- [ ] Instagram feed API
+- [ ] 301 redirects from legacy Spillover URLs
+
+## Build
+
+```bash
+npm run build
+npm start
+```
