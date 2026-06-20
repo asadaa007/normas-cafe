@@ -15,6 +15,8 @@ export const siteConfig = {
   appStoreUrl: "https://apps.apple.com/us/app/normas-cafe/id6447996703",
   playStoreUrl:
     "https://play.google.com/store/apps/details?id=com.spoton.olo.normascafe",
+  appStoreBadge: "https://www.normascafe.com/images/design/applebadge.webp",
+  playStoreBadge: "https://www.normascafe.com/images/design/googlebadge.webp",
   imageBase: "https://normascafe.com",
   logoUrl: "/logo.webp",
   logoRemoteUrl: "https://www.normascafe.com/images/design/logo.webp",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, MapPin, ShoppingBag } from "lucide-react";
 import { homeGalleryImages, siteConfig } from "@/lib/data/site";
+import { AppStoreBadges } from "@/components/ui/app-store-badges";
 import { NormasLogo } from "@/components/ui/normas-logo";
 
 export function HeroSection() {
@@ -69,15 +70,7 @@ export function HeroSection() {
       <div className="absolute bottom-0 left-0 right-0 z-10 heritage-strip-bg border-t-4 border-normas-red py-4">
         <div className="container-normas flex flex-col items-center justify-between gap-3 sm:flex-row">
           <p className="font-accent text-xl text-normas-charcoal">{siteConfig.tagline}</p>
-          <div className="flex gap-3">
-            <a href={siteConfig.appStoreUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-bold uppercase tracking-wider text-normas-charcoal hover:text-normas-red">
-              iOS App
-            </a>
-            <span className="text-normas-brown">|</span>
-            <a href={siteConfig.playStoreUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-bold uppercase tracking-wider text-normas-charcoal hover:text-normas-red">
-              Android App
-            </a>
-          </div>
+          <AppStoreBadges />
         </div>
       </div>
     </section>
